@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Nutrient deficiency guide - Crop Advisor{% endblock %}
+{% block hero %}
+<header class="hero hero-small"><div class="hero-text">
+  <h1>Nutrient deficiency guide</h1>
+  <p>Describe what you see on the leaves, or search a nutrient or crop, and find the fix.</p>
+</div></header>
+{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+<div class="note"><strong>Fertilizers, not pesticides.</strong> Nutrient problems are fixed with fertilizers or micronutrients. Pesticides only treat insects and diseases. If you see spots, holes, insects or webbing, use the <a href="{{ url_for('pests') }}">pest and disease guide</a> instead.</div>
+
+<form class="searchbar" method="GET" action="{{ url_for('nutrients') }}">
+  {% if crop_key %}<input type="hidden" name="crop" value="{{ crop_key }}">{% endif %}
+  <input type="search" name="q" value="{{ query }}" placeholder="Try: yellow leaves, purple, zinc, blossom end rot" aria-label="Search nutrient problems">
+  <button type="submit" class="btn">Search</button>
+</form>
+
+{% if crop_key %}
+  <p class="hint">Showing problems seen in <strong>{{ crop_names[crop_key] }}</strong>. <a href="{{ url_for('nutrients') }}">Show all</a></p>
+{% endif %}
+{% if query %}<p class="hint">{{ items|length }} result{{ '' if items|length == 1 else 's' }} for "{{ query }}".</p>{% endif %}
+
+{% if not items %}
+  <div class="note">No match found. Try simple words such as "yellow", "purple", "spots" or a nutrient name like "iron".</div>
+{% endif %}
+
+{% for n in items %}
+<section class="panel problem">
+  <h2>{{ n.name }} <span class="badge badge-user">{{ n.group }}</span></h2>
+  <dl class="facts">
+    <dt>What you see</dt><dd>{{ n.symptoms }}</dd>
+    <dt>Shows first on</dt><dd>{{ n.shows_on }}</dd>
+    <dt>Common cause</dt><dd>{{ n.cause }}</dd>
+    <dt>Fix in the soil</dt><dd>{{ n.fix_soil }}</dd>
+    <dt>Quick foliar spray</dt><dd>{{ n.fix_foliar }}</dd>
+    <dt>Organic option</dt><dd>{{ n.organic }}</dd>
+  </dl>
+  <p class="note">{{ n.tip }}</p>
+  <p class="hint">Often seen in:
+    {% for k in n.crops %}<a class="chip" href="{{ url_for('crop_detail', key=k) }}">{{ crop_names[k] }}</a>{% endfor %}
+  </p>
+</section>
+{% endfor %}
+
+<p class="hint">Symptoms can look alike. A soil test or leaf test confirms the cause. Follow label doses and ask your KVK before spraying.</p>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Pest and disease control - Crop Advisor{% endblock %}
+{% block hero %}
+<header class="hero hero-small"><div class="hero-text">
+  <h1>Pest and disease control</h1>
+  <p>Search by pest, disease, crop or what you see, such as "stem borer", "blast" or "white powder".</p>
+</div></header>
+{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+<form class="searchbar" method="GET" action="{{ url_for('pests') }}">
+  {% if crop_key %}<input type="hidden" name="crop" value="{{ crop_key }}">{% endif %}
+  <input type="search" name="q" value="{{ query }}" placeholder="Try: stem borer, blast, whitefly, white powder" aria-label="Search pests and diseases">
+  <button type="submit" class="btn">Search</button>
+</form>
+
+{% if crop_key %}
+  <p class="hint">Showing problems of <strong>{{ crop_names[crop_key] }}</strong>. <a href="{{ url_for('pests') }}">Show all</a></p>
+{% endif %}
+{% if query %}<p class="hint">{{ items|length }} result{{ '' if items|length == 1 else 's' }} for "{{ query }}".</p>{% endif %}
+{% if not items %}
+  <div class="note">No match found. Try the crop name or a simple word such as "spots", "holes" or "wilting".</div>
+{% endif %}
+
+<div class="note safety"><strong>Use pesticides safely.</strong> Try cultural and organic methods first. Use only products registered in India, follow the label dose, wear gloves and a mask, never spray at full bloom, and respect the waiting period before harvest. Ask your KVK or agriculture officer for the dose that suits your crop.</div>
+
+{% for p in items %}
+<section class="panel problem">
+  <h2>{{ p.name }} <span class="badge {% if 'disease' in p.type|lower %}badge-fallback{% else %}badge-user{% endif %}">{{ p.type }}</span></h2>
+  <dl class="facts">
+    <dt>What you see</dt><dd>{{ p.symptoms }}</dd>
+    <dt>Farm practices</dt><dd>{{ p.cultural }}</dd>
+    <dt>Organic / biological</dt><dd>{{ p.organic }}</dd>
+    <dt>Chemical options</dt><dd>{{ p.chemical }}</dd>
+  </dl>
+  <p class="hint">Affects:
+    {% for k in p.crops %}<a class="chip" href="{{ url_for('crop_detail', key=k) }}">{{ crop_names[k] }}</a>{% endfor %}
+  </p>
+</section>
+{% endfor %}
+{% endblock %}

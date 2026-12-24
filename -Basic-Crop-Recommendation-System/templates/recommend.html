@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Crop recommendation - Crop Advisor{% endblock %}
+{% block hero %}
+<header class="hero hero-small"><div class="hero-text">
+  <h1>Crop recommendation</h1>
+  <p>Enter your soil and weather details. Leave a box blank if you don't know it, and we use a typical value for your state.</p>
+</div></header>
+{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+{% if error %}<div class="error-box" role="alert">{{ error }}</div>{% endif %}
+
+<form action="{{ url_for('predict') }}" method="POST" class="panel" id="crop-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <h2>Choose your state</h2>
+  <select name="region" id="region" aria-label="State">
+    {% for key, region in regions.items() %}
+      <option value="{{ key }}" {% if key == selected_region|default('default') %}selected{% endif %}>{{ region.name }}</option>
+    {% endfor %}
+  </select>
+
+  <h2>Enter soil and weather details</h2>
+  <p class="hint">Every box is optional. A blank box uses the state's average value, shown in grey.</p>
+
+  <div class="grid">
+    {% for f in features %}
+      <div class="field">
+        <label for="{{ f.name }}">{{ f.label }}{% if f.unit %} ({{ f.unit }}){% endif %}</label>
+        <input type="number" step="any" id="{{ f.name }}" name="{{ f.name }}"
+               min="{{ f.min }}" max="{{ f.max }}" value="{{ form.get(f.name, '') }}"
+               placeholder="{{ f.min }} to {{ f.max }}">
+        <small>Allowed: {{ f.min }} to {{ f.max }}</small>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn" id="submit-btn">Recommend crop</button>
+    <button type="button" class="btn btn-ghost" id="clear-btn">Clear all</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>const BASELINES = {{ regions|tojson }};</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+{% endblock %}

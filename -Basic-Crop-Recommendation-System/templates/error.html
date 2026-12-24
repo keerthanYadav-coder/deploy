@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>{{ title }}</h2>
+  <p>{{ message }}</p>
+  <div class="actions"><a class="btn" href="{{ url_for('home') }}">Go to home</a></div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}History - Crop Advisor{% endblock %}
+{% block hero %}
+<header class="hero hero-small"><div class="hero-text">
+  <h1>Your history</h1>
+  <p>Your last {{ items|length }} recommendations.</p>
+</div></header>
+{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+{% if not items %}
+  <section class="panel"><p>No recommendations yet. <a href="{{ url_for('recommend') }}">Get your first one.</a></p></section>
+{% endif %}
+{% for r in items %}
+<details class="panel history-item">
+  <summary>
+    <span class="h-crop">{{ r.crop_title }}</span>
+    <span class="h-meta">{{ r.region }} &middot; {{ r.confidence }}% &middot; {{ r.created_at[:16] }}</span>
+  </summary>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Input</th><th>Value</th><th>Source</th></tr></thead>
+      <tbody>
+        {% for i in r.inputs %}
+          <tr><td>{{ i.label }}</td><td>{{ i.value }} {{ i.unit }}</td>
+              <td>{% if i.source == 'Fallback' %}<span class="badge badge-fallback">Region baseline</span>{% else %}<span class="badge badge-user">You entered</span>{% endif %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="actions">
+    {% if r.crop in crop_names %}<a class="btn btn-small" href="{{ url_for('crop_detail', key=r.crop) }}">Growing guide</a>{% endif %}
+    <form action="{{ url_for('delete_history', prediction_id=r.id) }}" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-small btn-ghost">Delete</button>
+    </form>
+  </div>
+</details>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Districts - Crop Advisor{% endblock %}
+{% block hero %}
+<header class="hero hero-small"><div class="hero-text">
+  <h1>District explorer</h1>
+  <p>Find the best districts of a state for a crop, or see which crops do well in a district.</p>
+</div></header>
+{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Where is a crop best grown?</h2>
+  <form method="GET" action="{{ url_for('districts') }}" class="inline-form">
+    <select name="state" aria-label="State"><option value="">All India</option>
+      {% for s in states %}<option value="{{ s }}" {% if s == state %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+    <select name="crop" aria-label="Crop" required><option value="">Choose a crop</option>
+      {% for c in crops %}<option value="{{ c }}" {% if c == crop %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+    <button class="btn" type="submit">Show districts</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>Which crops do well in a district?</h2>
+  <form method="GET" action="{{ url_for('districts') }}" class="inline-form">
+    <select name="state" id="d-state" aria-label="State" required>
+      {% for s in states %}<option value="{{ s }}" {% if s == state %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+    <select name="district" id="d-district" aria-label="District" required></select>
+    <button class="btn" type="submit">Show crops</button>
+  </form>
+</section>
+{% if ranking is not none %}
+<section class="panel">
+  <h2>Best districts for {{ crop }}{% if state %} in {{ state }}{% else %} in India{% endif %}</h2>
+  <p class="hint">Score = 60 % how often the crop is the main crop in the district + 40 % how well the district's climate and soil pH match the crop.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>#</th><th>District</th>{% if not state %}<th>State</th>{% endif %}<th>Score</th><th>Main crop in</th><th>Main season</th><th>Avg temp</th><th>Soil pH</th><th>Season rain</th></tr></thead>
+    <tbody>{% for r in ranking %}<tr><td>{{ loop.index }}</td><td>{{ r.district }}</td>{% if not state %}<td>{{ r.state }}</td>{% endif %}<td><strong>{{ r.score }}</strong>/100</td>
+      <td>{% if r.has_record %}{{ r.record }}% of records{% else %}no local record{% endif %}</td><td>{{ r.season }}</td><td>{{ r.temperature }} °C</td><td>{{ r.ph }}</td><td>{{ r.rainfall }} mm</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% if guide_key.get(crop) %}<p><a class="btn btn-small" href="{{ url_for('crop_detail', key=guide_key[crop]) }}">How to grow {{ crop }}</a></p>{% endif %}
+</section>
+{% endif %}
+{% if crop_list %}
+<section class="panel">
+  <h2>Crops in {{ district }}, {{ state }}</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Crop</th><th>Main crop in</th><th>Main season</th><th>Climate fit</th></tr></thead>
+    <tbody>{% for c in crop_list %}<tr><td>{{ c.crop }}</td><td>{{ c.percent }}% of records</td><td>{{ c.season }}</td><td>{{ c.fit }}/100</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+const BY_STATE = {{ by_state|tojson }}, PICK = {{ district|tojson }};
+const st = document.getElementById("d-state"), ds = document.getElementById("d-district");
+function fill() { ds.innerHTML = ""; (BY_STATE[st.value] || []).forEach(n => { const o = document.createElement("option"); o.value = o.textContent = n; if (n === PICK) o.selected = true; ds.appendChild(o); }); }
+st.addEventListener("change", () => { fill(); }); fill();
+</script>
+{% endblock %}

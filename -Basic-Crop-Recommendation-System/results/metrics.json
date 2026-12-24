@@ -1,0 +1,10 @@
+{
+ "rows": 34619,
+ "crops": 37,
+ "unseen_district_top1": 0.9799,
+ "unseen_district_top3": 0.9994,
+ "random_split_top1_inflated": 0.9841,
+ "without_NPK_unseen_top1": 0.5244,
+ "without_NPK_unseen_top3": 0.7898,
+ "test_rows": 8934
+}

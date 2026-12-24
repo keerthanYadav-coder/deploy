@@ -1,0 +1,8 @@
+# Private / generated files - never upload these
+database.db
+secret_key.txt
+__pycache__/
+*.pyc
+venv/
+.env
+.vscode/

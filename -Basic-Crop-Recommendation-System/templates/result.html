@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Your crop recommendation{% endblock %}
+{% block hero %}
+<header class="hero hero-small"><div class="hero-text">
+  <h1>Your crop recommendation</h1>
+  <p>State: {{ region_name }}. Saved to your history.</p>
+</div></header>
+{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+
+<section class="panel answer">
+  <p class="answer-label">Best crop for your conditions</p>
+  <p class="answer-crop">{{ crop }}</p>
+  <p class="answer-conf">Model confidence: {{ confidence }}%</p>
+  {% if has_guide %}
+    <p><a class="btn btn-small" href="{{ url_for('crop_detail', key=crop_key) }}">How to grow {{ crop }}</a></p>
+  {% endif %}
+
+  <h3>Top 3 matches</h3>
+  <ul class="bars">
+    {% for item in top3 %}
+      <li>
+        <span class="bar-name">{% if item.key and item.key in crop_names %}<a href="{{ url_for('crop_detail', key=item.key) }}">{{ item.crop }}</a>{% else %}{{ item.crop }}{% endif %}</span>
+        <span class="bar-track"><span class="bar-fill" style="width: {{ item.percent }}%"></span></span>
+        <span class="bar-value">{{ item.percent }}%</span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+
+<section class="panel">
+  <h2>Where to grow it{% if state %} in {{ state }}{% else %} in India{% endif %}</h2>
+  <p class="hint">Districts ranked for <strong>{{ crop }}</strong>. Score = 60 % how often the crop is the main crop there + 40 % how well the district's climate and soil pH match the crop.</p>
+  {% macro table(rows) %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>District</th>{% if not state %}<th>State</th>{% endif %}<th>Score</th><th>Main crop in</th><th>Main season</th><th>Avg temp</th><th>Season rain</th></tr></thead>
+    <tbody>{% for d in rows %}<tr><td>{{ d.district }}</td>{% if not state %}<td>{{ d.state }}</td>{% endif %}<td><strong>{{ d.score }}</strong>/100</td>
+      <td>{% if d.has_record %}{{ d.record }}% of records{% else %}no local record{% endif %}</td><td>{{ d.season }}</td><td>{{ d.temperature }} °C</td><td>{{ d.rainfall }} mm</td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% endmacro %}
+  {{ table(where) }}
+  {% for item in top3[1:] if item.percent >= 1 %}
+    <details><summary>Also good: top districts for {{ item.crop }} ({{ item.percent }}%)</summary>{{ table(item.districts) }}</details>
+  {% endfor %}
+  <p class="hint">See more on the <a href="{{ url_for('districts') }}">Districts page</a>.</p>
+</section>
+
+<section class="panel">
+  <h2>Inputs used</h2>
+  {% if fallback_count == 0 %}
+    <p class="hint">You entered all 7 values yourself.</p>
+  {% elif fallback_count == 7 %}
+    <p class="note">You left everything blank, so this result uses only typical values for {{ region_name }} (state average). Enter your real soil test values for a better answer.</p>
+  {% else %}
+    <p class="note">{{ fallback_count }} of 7 values were blank and filled with typical values for {{ region_name }} (state average).</p>
+  {% endif %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Input</th><th>Value</th><th>Source</th></tr></thead>
+      <tbody>
+        {% for i in inputs %}
+          <tr>
+            <td>{{ i.label }}</td>
+            <td>{{ i.value }} {{ i.unit }}</td>
+            <td>{% if i.source == 'Fallback' %}<span class="badge badge-fallback">State average</span>{% else %}<span class="badge badge-user">You entered</span>{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Soil analysis</h2>
+  <div class="soil-grid">
+    {% for c in soil_cards %}
+      <div class="soil-card">
+        <h4>{{ c.title }}</h4>
+        <p class="soil-level">{{ c.level }}</p>
+        <p>{{ c.tip }}</p>
+      </div>
+    {% endfor %}
+  </div>
+  <p class="hint">Seeing odd leaf colours? Check the <a href="{{ url_for('nutrients') }}">nutrient deficiency guide</a>.</p>
+</section>
+
+<div class="actions"><a class="btn" href="{{ url_for('recommend') }}">Try another soil</a></div>
+{% endblock %}

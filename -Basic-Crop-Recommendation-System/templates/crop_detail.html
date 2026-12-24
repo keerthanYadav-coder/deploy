@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ guide.name }} - Crop guide{% endblock %}
+{% block hero %}
+<header class="hero hero-small"><div class="hero-text">
+  <h1>{{ guide.name }}</h1>
+  <p>{{ guide.category }} &middot; Also called: {{ guide.aliases|join(', ') }}</p>
+</div></header>
+{% endblock %}
+{% block container_class %}narrow{% endblock %}
+{% block content %}
+<p class="hint"><a href="{{ url_for('crops') }}">&larr; Back to crop search</a></p>
+
+<section class="panel">
+  <h2>At a glance</h2>
+  <dl class="facts">
+    <dt>Best season</dt><dd>{{ guide.season }}</dd>
+    <dt>Climate</dt><dd>{{ guide.climate }}</dd>
+    <dt>Soil</dt><dd>{{ guide.soil }}</dd>
+    <dt>Soil pH</dt><dd>{{ guide.ph }}</dd>
+    <dt>Expected yield</dt><dd>{{ guide.yields }}</dd>
+  </dl>
+</section>
+
+<section class="panel">
+  <h2>How to grow it</h2>
+  <ol class="steps">
+    <li><h4>Seed and spacing</h4><p>{{ guide.seed }}</p></li>
+    <li><h4>Land preparation and sowing</h4><p>{{ guide.sowing }}</p></li>
+    <li><h4>Water</h4><p>{{ guide.water }}</p></li>
+    <li><h4>Fertilizer and nutrients</h4><p>{{ guide.nutrients }}</p></li>
+    <li><h4>Care during growth</h4><p>{{ guide.care }}</p></li>
+    <li><h4>Harvest</h4><p>{{ guide.harvest }}</p></li>
+  </ol>
+</section>
+
+<section class="panel">
+  <h2>Common problems</h2>
+  <h4 class="sub">Pests</h4>
+  <p class="chips">{% for p in guide.pests %}<span class="chip chip-static">{{ p }}</span>{% endfor %}</p>
+  <h4 class="sub">Diseases</h4>
+  <p class="chips">{% for d in guide.diseases %}<span class="chip chip-static">{{ d }}</span>{% endfor %}</p>
+  <div class="actions">
+    {% if related_pests %}<a class="btn btn-small" href="{{ url_for('pests', crop=key) }}">Control methods ({{ related_pests }})</a>{% endif %}
+    {% if related_nutrients %}<a class="btn btn-small btn-ghost" href="{{ url_for('nutrients', crop=key) }}">Nutrient problems ({{ related_nutrients }})</a>{% endif %}
+  </div>
+</section>
+
+<div class="note"><strong>Local tip:</strong> {{ guide.tip }}</div>
+<p class="hint">This is general guidance. Exact doses and dates depend on variety, soil test and weather. Confirm with your nearest Krishi Vigyan Kendra (KVK) or agriculture officer.</p>
+{% endblock %}

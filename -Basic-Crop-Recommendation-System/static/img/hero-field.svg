@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c4a5e"/>
+      <stop offset="0.45" stop-color="#e9a86a"/>
+      <stop offset="0.62" stop-color="#f7d58b"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6d6"/>
+      <stop offset="0.35" stop-color="#ffe08a" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fae4f"/>
+      <stop offset="0.5" stop-color="#3f8a3f"/>
+      <stop offset="1" stop-color="#1f5a30"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2a17" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0b2a17" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="640" fill="url(#sky)"/>
+  <circle cx="800" cy="350" r="210" fill="url(#sun)"/>
+  <circle cx="800" cy="350" r="46" fill="#fff3c4"/>
+  <!-- distant hills -->
+  <path d="M0 360 L0 300 C120 250 240 290 380 265 C520 240 600 300 760 290 C900 280 1020 235 1180 265 C1320 290 1460 245 1600 280 L1600 360 Z" fill="#5d8a6a" opacity="0.75"/>
+  <path d="M0 360 L0 330 C160 290 300 325 470 305 C640 285 720 335 900 320 C1080 305 1240 280 1400 315 C1500 330 1560 310 1600 320 L1600 360 Z" fill="#3f6f4c"/>
+  <!-- field -->
+  <rect x="0" y="360" width="1600" height="280" fill="url(#field)"/>
+  <rect x="0" y="360.0" width="1600" height="5.4" fill="#0b2a17" opacity="0.050"/><rect x="0" y="366.0" width="1600" height="5.4" fill="#0b2a17" opacity="0.052"/><rect x="0" y="372.4" width="1600" height="5.4" fill="#0b2a17" opacity="0.054"/><rect x="0" y="379.4" width="1600" height="5.4" fill="#0b2a17" opacity="0.057"/><rect x="0" y="386.8" width="1600" height="5.4" fill="#0b2a17" opacity="0.060"/><rect x="0" y="394.9" width="1600" height="5.4" fill="#0b2a17" opacity="0.062"/><rect x="0" y="403.5" width="1600" height="5.4" fill="#0b2a17" opacity="0.066"/><rect x="0" y="412.7" width="1600" height="5.4" fill="#0b2a17" opacity="0.069"/><rect x="0" y="422.7" width="1600" height="5.4" fill="#0b2a17" opacity="0.072"/><rect x="0" y="433.4" width="1600" height="5.4" fill="#0b2a17" opacity="0.076"/><rect x="0" y="444.9" width="1600" height="5.4" fill="#0b2a17" opacity="0.080"/><rect x="0" y="457.2" width="1600" height="5.4" fill="#0b2a17" opacity="0.085"/><rect x="0" y="470.5" width="1600" height="5.4" fill="#0b2a17" opacity="0.089"/><rect x="0" y="484.8" width="1600" height="5.4" fill="#0b2a17" opacity="0.095"/><rect x="0" y="500.2" width="1600" height="5.4" fill="#0b2a17" opacity="0.100"/><rect x="0" y="516.7" width="1600" height="5.4" fill="#0b2a17" opacity="0.106"/><rect x="0" y="534.5" width="1600" height="5.4" fill="#0b2a17" opacity="0.112"/><rect x="0" y="553.5" width="1600" height="5.4" fill="#0b2a17" opacity="0.119"/><rect x="0" y="574.1" width="1600" height="5.4" fill="#0b2a17" opacity="0.126"/><rect x="0" y="596.1" width="1600" height="5.4" fill="#0b2a17" opacity="0.134"/><rect x="0" y="619.8" width="1600" height="5.4" fill="#0b2a17" opacity="0.143"/>
+  <g stroke="#1b4d2a" stroke-width="3" stroke-linecap="round" opacity="0.55">
+    <line x1="800" y1="360" x2="-1300" y2="640" /><line x1="800" y1="360" x2="-1150" y2="640" /><line x1="800" y1="360" x2="-1000" y2="640" /><line x1="800" y1="360" x2="-850" y2="640" /><line x1="800" y1="360" x2="-700" y2="640" /><line x1="800" y1="360" x2="-550" y2="640" /><line x1="800" y1="360" x2="-400" y2="640" /><line x1="800" y1="360" x2="-250" y2="640" /><line x1="800" y1="360" x2="-100" y2="640" /><line x1="800" y1="360" x2="50" y2="640" /><line x1="800" y1="360" x2="200" y2="640" /><line x1="800" y1="360" x2="350" y2="640" /><line x1="800" y1="360" x2="500" y2="640" /><line x1="800" y1="360" x2="650" y2="640" /><line x1="800" y1="360" x2="800" y2="640" /><line x1="800" y1="360" x2="950" y2="640" /><line x1="800" y1="360" x2="1100" y2="640" /><line x1="800" y1="360" x2="1250" y2="640" /><line x1="800" y1="360" x2="1400" y2="640" /><line x1="800" y1="360" x2="1550" y2="640" /><line x1="800" y1="360" x2="1700" y2="640" /><line x1="800" y1="360" x2="1850" y2="640" /><line x1="800" y1="360" x2="2000" y2="640" /><line x1="800" y1="360" x2="2150" y2="640" /><line x1="800" y1="360" x2="2300" y2="640" /><line x1="800" y1="360" x2="2450" y2="640" /><line x1="800" y1="360" x2="2600" y2="640" /><line x1="800" y1="360" x2="2750" y2="640" /><line x1="800" y1="360" x2="2900" y2="640" />
+  </g>
+  <g stroke="#a8d06a" stroke-width="1.2" stroke-linecap="round" opacity="0.45">
+    <line x1="800" y1="360" x2="-1282" y2="640" /><line x1="800" y1="360" x2="-1132" y2="640" /><line x1="800" y1="360" x2="-982" y2="640" /><line x1="800" y1="360" x2="-832" y2="640" /><line x1="800" y1="360" x2="-682" y2="640" /><line x1="800" y1="360" x2="-532" y2="640" /><line x1="800" y1="360" x2="-382" y2="640" /><line x1="800" y1="360" x2="-232" y2="640" /><line x1="800" y1="360" x2="-82" y2="640" /><line x1="800" y1="360" x2="68" y2="640" /><line x1="800" y1="360" x2="218" y2="640" /><line x1="800" y1="360" x2="368" y2="640" /><line x1="800" y1="360" x2="518" y2="640" /><line x1="800" y1="360" x2="668" y2="640" /><line x1="800" y1="360" x2="818" y2="640" /><line x1="800" y1="360" x2="968" y2="640" /><line x1="800" y1="360" x2="1118" y2="640" /><line x1="800" y1="360" x2="1268" y2="640" /><line x1="800" y1="360" x2="1418" y2="640" /><line x1="800" y1="360" x2="1568" y2="640" /><line x1="800" y1="360" x2="1718" y2="640" /><line x1="800" y1="360" x2="1868" y2="640" /><line x1="800" y1="360" x2="2018" y2="640" /><line x1="800" y1="360" x2="2168" y2="640" /><line x1="800" y1="360" x2="2318" y2="640" /><line x1="800" y1="360" x2="2468" y2="640" /><line x1="800" y1="360" x2="2618" y2="640" /><line x1="800" y1="360" x2="2768" y2="640" /><line x1="800" y1="360" x2="2918" y2="640" />
+  </g>
+  <rect x="0" y="360" width="1600" height="280" fill="url(#shade)"/>
+</svg>

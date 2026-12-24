@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Crop growing guide - Crop Advisor{% endblock %}
+{% block hero %}
+<header class="hero hero-small"><div class="hero-text wide">
+  <h1>Crop growing guide</h1>
+  <p>Search a crop by name, such as rice, ragi, kidney beans or tur, to see how to grow it.</p>
+</div></header>
+{% endblock %}
+{% block content %}
+<form class="searchbar" method="GET" action="{{ url_for('crops') }}">
+  <input type="search" name="q" value="{{ query }}" list="crop-list" placeholder="Search a crop: rice, ragi, tomato..." aria-label="Search crops" autofocus>
+  <datalist id="crop-list">{% for n in all_names %}<option value="{{ n }}">{% endfor %}</datalist>
+  <button type="submit" class="btn">Search</button>
+</form>
+
+{% if query %}
+  <p class="hint">{{ results|length }} result{{ '' if results|length == 1 else 's' }} for "{{ query }}". <a href="{{ url_for('crops') }}">Show all crops</a></p>
+{% endif %}
+
+{% if query and not results %}
+  <div class="note">No crop found for "{{ query }}". Check the spelling or pick one below.</div>
+  <h2 class="section-title">All {{ total }} crops</h2>
+  <p class="chips">{% for k, name in crop_names.items() %}<a class="chip" href="{{ url_for('crop_detail', key=k) }}">{{ name }}</a>{% endfor %}</p>
+{% else %}
+  <div class="cards">
+    {% for key, guide in results %}
+      <a class="card" href="{{ url_for('crop_detail', key=key) }}">
+        <h3>{{ guide.name }}</h3>
+        <p class="card-tag">{{ guide.category }}</p>
+        <p>{{ guide.season }}</p>
+      </a>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

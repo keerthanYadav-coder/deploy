@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI-Based Crop Recommendation and Soil Analysis System{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <nav class="topnav">
+    <a class="brand" href="{{ url_for('home') }}">Crop Advisor</a>
+    {% if g.user %}
+      <div class="navlinks">
+        <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{{ url_for('recommend') }}" {% if request.endpoint in ('recommend', 'predict') %}class="active"{% endif %}>Recommend</a>
+        <a href="{{ url_for('districts') }}" {% if request.endpoint == 'districts' %}class="active"{% endif %}>Districts</a>
+        <a href="{{ url_for('crops') }}" {% if request.endpoint in ('crops', 'crop_detail') %}class="active"{% endif %}>Crop guide</a>
+        <a href="{{ url_for('nutrients') }}" {% if request.endpoint == 'nutrients' %}class="active"{% endif %}>Nutrients</a>
+        <a href="{{ url_for('pests') }}" {% if request.endpoint == 'pests' %}class="active"{% endif %}>Pests</a>
+        <a href="{{ url_for('history') }}" {% if request.endpoint == 'history' %}class="active"{% endif %}>History</a>
+      </div>
+      <form class="logout-form" action="{{ url_for('logout') }}" method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span class="whoami">{{ g.user['name'] }}</span>
+        <button type="submit" class="link-btn">Log out</button>
+      </form>
+    {% else %}
+      <div class="navlinks">
+        <a href="{{ url_for('login') }}">Log in</a>
+        <a href="{{ url_for('register') }}">Register</a>
+      </div>
+    {% endif %}
+  </nav>
+
+  {% block hero %}{% endblock %}
+
+  <main class="container {% block container_class %}{% endblock %}">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}" role="status">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>College PBL project &middot; Random Forest crop recommendation</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
